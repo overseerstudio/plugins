@@ -1,0 +1,20 @@
+{
+  "author": "Overseer Studio <hello@overseer.studio>",
+  "homepage": "https://overseer.studio",
+  "id": "@overseer/welcome",
+  "license": "MIT",
+  "category": "content",
+  "name": "Welcome to Overseer Studio",
+  "extensions": [
+    {
+      "$ref": "./extensions/intro/manifest.json"
+    }
+  ],
+  "presets": [
+    {
+      "$ref": "./presets/manifest.json"
+    }
+  ],
+  "themes": [],
+  "version": "0.1.1"
+}

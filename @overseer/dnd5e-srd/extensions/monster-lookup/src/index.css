@@ -1,0 +1,318 @@
+/** @format */
+
+:root {
+  --color-parchment: #fdf1dc;
+  --color-parchment-deep: #f5e3c0;
+  --color-ink: #3e2723;
+  --color-ink-muted: #6b4f3a;
+  --color-blood: #822000;
+  --color-blood-soft: #a8472a;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  --transition: 90ms;
+
+  --font-display: 'Cinzel', 'Trajan Pro', 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Libre Caslon Text', 'Bookman Old Style', Georgia, 'Times New Roman', serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background: var(--color-parchment);
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.45;
+  background:
+    radial-gradient(ellipse at top left, rgba(130, 32, 0, 0.04), transparent 60%),
+    radial-gradient(ellipse at bottom right, rgba(130, 32, 0, 0.04), transparent 60%),
+    var(--color-parchment);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-blood) 35%, transparent);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-blood) 60%, transparent);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(12px, 3vw, 20px);
+  gap: 14px;
+  min-height: 100vh;
+}
+
+/* ---------- Search ---------- */
+
+.search-wrapper {
+  position: relative;
+}
+
+input {
+  width: 100%;
+  padding: 9px 12px;
+  background: var(--color-parchment-deep);
+  border: 1px solid color-mix(in srgb, var(--color-blood) 35%, transparent);
+  border-radius: var(--radius-md);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  outline: none;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+input:focus {
+  border-color: var(--color-blood);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-blood) 25%, transparent);
+}
+
+input::placeholder {
+  color: var(--color-ink-muted);
+  font-style: italic;
+}
+
+.suggestions {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: var(--color-parchment-deep);
+  border: 1px solid color-mix(in srgb, var(--color-blood) 30%, transparent);
+  border-radius: var(--radius-md);
+  max-height: 220px;
+  overflow-y: auto;
+  list-style: none;
+  z-index: 10;
+  box-shadow: 0 4px 14px rgba(62, 39, 35, 0.18);
+}
+
+.suggestions li {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  transition: background var(--transition);
+}
+
+.suggestions li:hover {
+  background: color-mix(in srgb, var(--color-blood) 12%, transparent);
+}
+
+.status {
+  color: var(--color-ink-muted);
+  font-size: 13px;
+  text-align: center;
+  font-style: italic;
+}
+
+/* ---------- Statblock ---------- */
+
+.statblock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(14px, 4vw, 22px);
+  background: var(--color-parchment);
+  border: 1px solid color-mix(in srgb, var(--color-blood) 18%, transparent);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 1px 0 rgba(62, 39, 35, 0.05),
+    0 4px 14px rgba(62, 39, 35, 0.08);
+  container-type: inline-size;
+}
+
+.title-block h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-blood);
+  font-size: clamp(1.15rem, 4.5cqi, 1.55rem);
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.title-block .subtitle {
+  font-style: italic;
+  color: var(--color-ink-muted);
+  font-size: 0.92rem;
+  margin-top: 2px;
+}
+
+/* The signature tapered red bar from the Monster Manual */
+.divider {
+  height: 5px;
+  background: var(--color-blood);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  margin: 4px 0 2px;
+}
+
+.top-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.top-stats .trait strong {
+  color: var(--color-blood);
+}
+
+/* ---------- Ability grid ---------- */
+
+.abilities {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  gap: 6px;
+  text-align: center;
+  padding: 6px 0;
+}
+
+.ability {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 2px;
+}
+
+.ability-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--color-blood);
+}
+
+.ability-value {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  color: var(--color-ink);
+}
+
+/* ---------- Trait lines ---------- */
+
+.traits {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.trait {
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--color-ink);
+  word-wrap: break-word;
+}
+
+.trait strong {
+  color: var(--color-blood);
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+/* ---------- Entries (special abilities, actions, etc.) ---------- */
+
+.entries,
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.section h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-blood);
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  text-transform: capitalize;
+  margin-top: 8px;
+  padding-top: 4px;
+}
+
+.section-rule {
+  height: 1px;
+  background: color-mix(in srgb, var(--color-blood) 55%, transparent);
+  margin-bottom: 4px;
+}
+
+.entry {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--color-ink);
+  text-indent: 0;
+}
+
+.entry em strong {
+  color: var(--color-ink);
+  font-weight: 700;
+  font-style: italic;
+  margin-right: 2px;
+}
+
+.entry.intro {
+  font-style: italic;
+  color: var(--color-ink-muted);
+  margin-bottom: 4px;
+}
+
+/* ---------- Image (flavor, at the bottom) ---------- */
+
+.monster-image {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+}
+
+.monster-image img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid color-mix(in srgb, var(--color-blood) 35%, transparent);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  background: var(--color-parchment-deep);
+}
+
+/* ---------- Narrow tile adjustments ---------- */
+
+@container (max-width: 320px) {
+  .statblock {
+    padding: 12px;
+  }
+  .ability-label {
+    font-size: 0.72rem;
+  }
+  .ability-value {
+    font-size: 0.85rem;
+  }
+  .entry,
+  .trait {
+    font-size: 0.88rem;
+  }
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Body -->
+  <ellipse cx="16" cy="20" rx="7" ry="5" fill="#c0392b"/>
+  <!-- Neck -->
+  <rect x="13" y="13" width="6" height="8" rx="3" fill="#c0392b"/>
+  <!-- Head -->
+  <ellipse cx="16" cy="12" rx="5" ry="4" fill="#c0392b"/>
+  <!-- Snout -->
+  <ellipse cx="19" cy="13" rx="3" ry="2" fill="#e74c3c"/>
+  <!-- Eye -->
+  <circle cx="15" cy="11" r="1.2" fill="#f1c40f"/>
+  <circle cx="15" cy="11" r="0.6" fill="#1a1a1a"/>
+  <!-- Horn -->
+  <polygon points="14,8 13,4 16,8" fill="#922b21"/>
+  <!-- Wing left -->
+  <path d="M9,18 Q4,12 7,8 Q10,14 12,16 Z" fill="#922b21"/>
+  <!-- Wing right -->
+  <path d="M23,18 Q28,12 25,8 Q22,14 20,16 Z" fill="#922b21"/>
+  <!-- Tail -->
+  <path d="M16,25 Q18,28 22,27 Q20,25 19,24" fill="none" stroke="#c0392b" stroke-width="2" stroke-linecap="round"/>
+</svg>

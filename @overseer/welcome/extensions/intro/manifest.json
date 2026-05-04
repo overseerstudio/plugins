@@ -1,0 +1,12 @@
+{
+  "author": "Overseer Studio <hello@overseer.studio>",
+  "category": "Other",
+  "config": {},
+  "description": "Welcome screen",
+  "icon": { "$ref": "assets/icon.png" },
+  "id": "@overseer/welcome-intro",
+  "label": "Welcome",
+  "source": { "$ref": "dist/index.html" },
+  "version": "0.2.0",
+  "visible": false
+}

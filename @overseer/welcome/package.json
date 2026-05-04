@@ -1,0 +1,36 @@
+{
+  "name": "@overseer/welcome",
+  "version": "0.1.1",
+  "description": "",
+  "scripts": {
+    "overseer": "overseer",
+    "start": "parcel",
+    "build": "parcel build"
+  },
+  "targets": {
+    "default": {
+      "source": "extensions/intro/src/index.html",
+      "distDir": "extensions/intro/dist",
+      "publicUrl": "./"
+    }
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@parcel/transformer-svg-jsx": "^2.16.0",
+    "@types/node": "^24.3.1",
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "parcel": "^2.15.4",
+    "svgo": "^3.3.2",
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "@overseer-studio/sdk": "^0.4.0",
+    "ogl": "^1.0.11",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  }
+}

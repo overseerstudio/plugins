@@ -1,0 +1,31 @@
+{
+  "name": "@overseer/dnd5e-srd",
+  "version": "1.0.0",
+  "description": "D&D 5th Edition SRD datasets and extensions for Overseer, including the full monster compendium and a Monster Lookup extension tile.",
+  "scripts": {
+    "start": "parcel",
+    "build": "parcel build",
+    "overseer": "overseer"
+  },
+  "targets": {
+    "default": {
+      "source": "extensions/monster-lookup/src/index.html",
+      "distDir": "extensions/monster-lookup/dist",
+      "publicUrl": "./"
+    }
+  },
+  "type": "commonjs",
+  "keywords": [],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "parcel": "^2.15.4",
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "@overseer-studio/sdk": "^0.6.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  }
+}

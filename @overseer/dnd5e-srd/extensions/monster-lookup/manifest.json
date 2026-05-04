@@ -1,0 +1,11 @@
+{
+  "id": "@overseer/dnd5e-srd-monster-lookup",
+  "label": "Monster Lookup",
+  "category": "Reference",
+  "description": "Search SRD monsters by name and preview their image.",
+  "author": "Overseer Studio <hello@overseer.studio>",
+  "icon": { "$ref": "assets/icon.svg" },
+  "version": "1.0.1",
+  "source": { "$ref": "dist/index.html" },
+  "consumes": ["@overseer/dnd5e-srd:monsters"]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "monsters",
+  "label": "D&D 5e Monsters",
+  "description": "SRD monster stat blocks via the 5e-bits REST API.",
+  "version": "1.0.0",
+  "source": {
+    "remote": {
+      "list": "https://www.dnd5eapi.co/api/2014/monsters",
+      "get": "https://www.dnd5eapi.co/api/2014/monsters/{index}"
+    }
+  }
+}
